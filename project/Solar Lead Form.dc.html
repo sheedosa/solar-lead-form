@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#fff;}
+body{font-family:'Barlow',system-ui,sans-serif;color:#1A1A1A;-webkit-font-smoothing:antialiased;}
+a{color:#00A0DF;}a:hover{color:#0086BD;}
+input,select,button{font-family:inherit;}
+input::placeholder{color:#9CA3AF;}
+input:focus,select:focus{outline:none;}
+@keyframes stepIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+@keyframes popIn{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#fff;display:flex;flex-direction:column;">
+  <header style="position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #E5E7EB;">
+    <div style="max-width:640px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;">
+      <img src="uploads/9b0f8a4d-896e-4e29-9b3f-49f832e5b473.JPG" alt="{{ companyName }}" style="height:48px;display:block;">
+      <div style="display:flex;align-items:center;gap:7px;color:#00729E;background:#EBF8FE;border:1px solid #BFE9F9;border-radius:999px;padding:7px 13px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.09em;white-space:nowrap;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"></path></svg>
+        FREE SOLAR QUOTE
+      </div>
+    </div>
+  </header>
+  <main style="flex:1;width:100%;max-width:640px;margin:0 auto;padding:20px 20px 56px;box-sizing:border-box;">
+    <sc-if value="{{ showWizard }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 8px;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;color:#1A1A1A;">STEP {{ stepNum }} OF 4</div>
+        <div style="font-size:13.5px;font-weight:500;color:#6B7280;">{{ stepName }}</div>
+      </div>
+      <div style="height:6px;background:#E5E7EB;border-radius:999px;overflow:hidden;">
+        <div style="{{ progressStyle }}"></div>
+      </div>
+
+      <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+      <section data-screen-label="Step 1 — Contact" style="animation:stepIn .35s ease;">
+        <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;line-height:1.05;margin:24px 0 6px;text-transform:uppercase;">Contact details</h1>
+        <p style="margin:0 0 24px;font-size:16px;color:#4B5563;">Where should we send your savings estimate?</p>
+        <div style="margin-bottom:18px;">
+          <label for="lead-name" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Full name</label>
+          <input id="lead-name" name="name" type="text" autoComplete="name" placeholder="Jane Rodriguez" value="{{ v.name }}" onChange="{{ onField }}" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:16px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#1A1A1A;" style-focus="border-color:#00A0DF; box-shadow:0 0 0 3px rgba(0,160,223,.15);">
+          <div style="color:#DC2626;font-size:13px;font-weight:500;margin-top:5px;">{{ errors.name }}</div>
+        </div>
+        <div style="margin-bottom:18px;">
+          <label for="lead-email" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Email</label>
+          <input id="lead-email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="jane@example.com" value="{{ v.email }}" onChange="{{ onField }}" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:16px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#1A1A1A;" style-focus="border-color:#00A0DF; box-shadow:0 0 0 3px rgba(0,160,223,.15);">
+          <div style="color:#DC2626;font-size:13px;font-weight:500;margin-top:5px;">{{ errors.email }}</div>
+        </div>
+        <div style="margin-bottom:18px;">
+          <label for="lead-phone" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Mobile phone</label>
+          <input id="lead-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(832) 884-7302" value="{{ v.phone }}" onChange="{{ onPhone }}" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:16px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#1A1A1A;" style-focus="border-color:#00A0DF; box-shadow:0 0 0 3px rgba(0,160,223,.15);">
+          <div style="color:#DC2626;font-size:13px;font-weight:500;margin-top:5px;">{{ errors.phone }}</div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:28px;">
+          <button type="button" onClick="{{ next }}" style="flex:1;height:54px;background:#00A0DF;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;transition:all .15s;" style-hover="background:#0090C9; box-shadow:0 6px 16px rgba(0,160,223,.35);">Continue</button>
+        </div>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="Step 2 — Property" style="animation:stepIn .35s ease;">
+        <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;line-height:1.05;margin:24px 0 6px;text-transform:uppercase;">Your property</h1>
+        <p style="margin:0 0 24px;font-size:16px;color:#4B5563;">Solar design starts with your address and utility.</p>
+        <div style="margin-bottom:18px;">
+          <label for="lead-street" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Street address</label>
+          <input id="lead-street" name="street" type="text" autoComplete="address-line1" placeholder="1200 Travis St" value="{{ v.street }}" onChange="{{ onField }}" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:16px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#1A1A1A;" style-focus="border-color:#00A0DF; box-shadow:0 0 0 3px rgba(0,160,223,.15);">
+          <div style="color:#DC2626;font-size:13px;font-weight:500;margin-top:5px;">{{ errors.street }}</div>
+        </div>
+        <div style="margin-bottom:18px;">
+          <label for="lead-city" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">City</label>
+          <input id="lead-city" name="city" type="text" autoComplete="address-level2" placeholder="Houston" value="{{ v.city }}" onChange="{{ onField }}" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:16px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#1A1A1A;" style-focus="border-color:#00A0DF; box-shadow:0 0 0 3px rgba(0,160,223,.15);">
+          <div style="color:#DC2626;font-size:13px;font-weight:500;margin-top:5px;">{{ errors.city }}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
+          <div>
+            <label for="lead-state" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">State</label>
+            <div style="position:relative;">
+              <select id="lead-state" name="state" autoComplete="address-level1" value="{{ v.state }}" onChange="{{ onField }}" style="width:100%;box-sizing:border-box;height:52px;padding:0 40px 0 14px;font-size:16px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#1A1A1A;appearance:none;-webkit-appearance:none;cursor:pointer;" style-focus="border-color:#00A0DF; box-shadow:0 0 0 3px rgba(0,160,223,.15);">
+                <sc-for list="{{ states }}" as="st" hint-placeholder-count="1"><option value="{{ st }}">{{ st }}</option></sc-for>
+              </select>
+              <svg width="13" height="8" viewBox="0 0 14 9" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;"><path d="M1 1l6 6 6-6" fill="none" stroke="#6B7280" strokeWidth="2" strokeLinecap="round"></path></svg>
+            </div>
+            <div style="color:#DC2626;font-size:13px;font-weight:500;margin-top:5px;">{{ errors.state }}</div>
+          </div>
+          <div>
+            <label for="lead-zip" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">ZIP</label>
+            <input id="lead-zip" name="zip" type="text" inputMode="numeric" autoComplete="postal-code" placeholder="77002" value="{{ v.zip }}" onChange="{{ onZip }}" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:16px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#1A1A1A;" style-focus="border-color:#00A0DF; box-shadow:0 0 0 3px rgba(0,160,223,.15);">
+            <div style="color:#DC2626;font-size:13px;font-weight:500;margin-top:5px;">{{ errors.zip }}</div>
+          </div>
+        </div>
+        <div style="margin-bottom:18px;">
+          <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Do you own this home?</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button type="button" data-field="homeowner" data-value="Yes" onClick="{{ pick }}" style="{{ hoYesStyle }}">Yes</button>
+            <button type="button" data-field="homeowner" data-value="No" onClick="{{ pick }}" style="{{ hoNoStyle }}">No</button>
+          </div>
+          <sc-if value="{{ showOwnerNote }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:10px;margin-top:10px;background:#EBF8FE;border:1px solid #BFE9F9;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;color:#00577E;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style="flex:0 0 18px;margin-top:1px;"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 11v5M12 7.5v.5"></path></svg>
+              <span>Heads up — solar installation requires home ownership. If you rent, the property owner will need to approve and sign, or ask us about community solar options.</span>
+            </div>
+          </sc-if>
+          <div style="color:#DC2626;font-size:13px;font-weight:500;margin-top:5px;">{{ errors.homeowner }}</div>
+        </div>
+        <div style="margin-bottom:18px;">
+          <label for="lead-utility" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Utility provider</label>
+          <div style="position:relative;">
+            <select id="lead-utility" name="utility" value="{{ v.utility }}" onChange="{{ onField }}" style="width:100%;box-sizing:border-box;height:52px;padding:0 40px 0 14px;font-size:16px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#1A1A1A;appearance:none;-webkit-appearance:none;cursor:pointer;" style-focus="border-color:#00A0DF; box-shadow:0 0 0 3px rgba(0,160,223,.15);">
+              <option value="">Select your utility</option>
+              <sc-for list="{{ utilities }}" as="u" hint-placeholder-count="1"><option value="{{ u }}">{{ u }}</option></sc-for>
+            </select>
+            <svg width="13" height="8" viewBox="0 0 14 9" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;"><path d="M1 1l6 6 6-6" fill="none" stroke="#6B7280" strokeWidth="2" strokeLinecap="round"></path></svg>
+          </div>
+          <div style="color:#DC2626;font-size:13px;font-weight:500;margin-top:5px;">{{ errors.utility }}</div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:28px;">
+          <button type="button" onClick="{{ back }}" style="height:54px;padding:0 26px;background:#fff;border:1.5px solid #E5E7EB;border-radius:12px;font-size:16px;font-weight:600;color:#1A1A1A;cursor:pointer;" style-hover="border-color:#9CA3AF;">Back</button>
+          <button type="button" onClick="{{ next }}" style="flex:1;height:54px;background:#00A0DF;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;transition:all .15s;" style-hover="background:#0090C9; box-shadow:0 6px 16px rgba(0,160,223,.35);">Continue</button>
+        </div>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="Step 3 — Qualification" style="animation:stepIn .35s ease;">
+        <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;line-height:1.05;margin:24px 0 6px;text-transform:uppercase;">Quick qualification</h1>
+        <p style="margin:0 0 24px;font-size:16px;color:#4B5563;">Three taps — no bills or documents needed.</p>
+        <div style="margin-bottom:24px;">
+          <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Average monthly electric bill</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;">
+            <sc-for list="{{ billOptions }}" as="opt" hint-placeholder-count="5">
+              <button type="button" data-field="bill" data-value="{{ opt.value }}" onClick="{{ pick }}" style="{{ opt.style }}">{{ opt.value }}</button>
+            </sc-for>
+          </div>
+          <div style="color:#DC2626;font-size:13px;font-weight:500;margin-top:5px;">{{ errors.bill }}</div>
+        </div>
+        <div style="margin-bottom:24px;">
+          <div style="font-size:14px;font-weight:600;margin-bottom:8px;">How shaded is your roof?</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+            <button type="button" data-field="shade" data-value="No Shade" onClick="{{ pick }}" style="{{ shadeStyle0 }}">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"></path></svg>
+              <span>No Shade</span>
+            </button>
+            <button type="button" data-field="shade" data-value="Partial Shade" onClick="{{ pick }}" style="{{ shadeStyle1 }}">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8.5 4.5V2.8M3.8 9.6H2M5 5.4L3.8 4.2M12 5.4l1.2-1.2"></path><path d="M5.3 9.6a3.3 3.3 0 1 1 6.4-1.2"></path><path d="M7 19h9.8a3.2 3.2 0 0 0 .4-6.4 5 5 0 0 0-9.6 1.3A2.6 2.6 0 0 0 7 19z"></path></svg>
+              <span>Partial Shade</span>
+            </button>
+            <button type="button" data-field="shade" data-value="Heavy Shade" onClick="{{ pick }}" style="{{ shadeStyle2 }}">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21v-4.2M12 16.8l-2.5-2.3M12 16.8l2.2-2"></path><path d="M12 2.8a6.6 6.6 0 0 1 6.6 6.6c0 3.7-3 6.6-6.6 6.6s-6.6-2.9-6.6-6.6A6.6 6.6 0 0 1 12 2.8z"></path></svg>
+              <span>Heavy Shade</span>
+            </button>
+          </div>
+          <div style="color:#DC2626;font-size:13px;font-weight:500;margin-top:5px;">{{ errors.shade }}</div>
+        </div>
+        <div style="margin-bottom:24px;">
+          <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Roof age</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;">
+            <sc-for list="{{ roofOptions }}" as="opt" hint-placeholder-count="4">
+              <button type="button" data-field="roofAge" data-value="{{ opt.value }}" onClick="{{ pick }}" style="{{ opt.style }}">{{ opt.value }}</button>
+            </sc-for>
+          </div>
+          <div style="color:#DC2626;font-size:13px;font-weight:500;margin-top:5px;">{{ errors.roofAge }}</div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:28px;">
+          <button type="button" onClick="{{ back }}" style="height:54px;padding:0 26px;background:#fff;border:1.5px solid #E5E7EB;border-radius:12px;font-size:16px;font-weight:600;color:#1A1A1A;cursor:pointer;" style-hover="border-color:#9CA3AF;">Back</button>
+          <button type="button" onClick="{{ next }}" style="flex:1;height:54px;background:#00A0DF;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;transition:all .15s;" style-hover="background:#0090C9; box-shadow:0 6px 16px rgba(0,160,223,.35);">Continue</button>
+        </div>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="Step 4 — Consent" style="animation:stepIn .35s ease;">
+        <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;line-height:1.05;margin:24px 0 6px;text-transform:uppercase;">Almost done</h1>
+        <p style="margin:0 0 24px;font-size:16px;color:#4B5563;">One quick consent and we'll get to work on your quote.</p>
+        <div role="checkbox" aria-checked="{{ consentAria }}" tabIndex="0" onClick="{{ toggleConsent }}" onKeyDown="{{ consentKey }}" style="display:flex;gap:12px;align-items:flex-start;padding:16px;border:1.5px solid #E5E7EB;border-radius:12px;background:#FAFBFC;cursor:pointer;" style-focus="border-color:#00A0DF; box-shadow:0 0 0 3px rgba(0,160,223,.15);">
+          <div style="{{ checkboxStyle }}">
+            <sc-if value="{{ vConsent }}" hint-placeholder-val="{{ false }}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg>
+            </sc-if>
+          </div>
+          <span style="font-size:13.5px;line-height:1.55;color:#4B5563;">{{ tcpaText }}</span>
+        </div>
+        <div style="color:#DC2626;font-size:13px;font-weight:500;margin-top:5px;">{{ errors.consent }}</div>
+        <div style="display:flex;gap:12px;margin-top:28px;">
+          <button type="button" onClick="{{ back }}" style="height:54px;padding:0 26px;background:#fff;border:1.5px solid #E5E7EB;border-radius:12px;font-size:16px;font-weight:600;color:#1A1A1A;cursor:pointer;" style-hover="border-color:#9CA3AF;">Back</button>
+          <button type="button" onClick="{{ submit }}" style="flex:1;height:54px;background:#00A0DF;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;transition:all .15s;" style-hover="background:#0090C9; box-shadow:0 6px 16px rgba(0,160,223,.35);">Submit request</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px;color:#9CA3AF;font-size:12.5px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>
+          <span>Secure — your info is only used for your solar consult.</span>
+        </div>
+      </section>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{ isSuccess }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="Success" style="animation:stepIn .35s ease;">
+      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:36px;">
+        <div style="width:72px;height:72px;border-radius:999px;background:#00A0DF;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,160,223,.35);animation:popIn .4s ease;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg>
+        </div>
+        <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;line-height:1.05;margin:20px 0 6px;text-transform:uppercase;">Request received</h1>
+        <p style="margin:0;font-size:16px;color:#4B5563;">Thanks {{ firstName }} — your solar quote request is in.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:28px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:28px;height:28px;flex:0 0 28px;border-radius:999px;background:#EBF8FE;color:#0083B8;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">1</div>
+          <div style="font-size:15.5px;color:#374151;padding-top:4px;">{{ utilityLine }}</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:28px;height:28px;flex:0 0 28px;border-radius:999px;background:#EBF8FE;color:#0083B8;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">2</div>
+          <div style="font-size:15.5px;color:#374151;padding-top:4px;">A local solar advisor calls or texts within 1 business day</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:28px;height:28px;flex:0 0 28px;border-radius:999px;background:#EBF8FE;color:#0083B8;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">3</div>
+          <div style="font-size:15.5px;color:#374151;padding-top:4px;">You get a custom savings estimate — free, no obligation</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;margin-top:32px;">
+        <button type="button" onClick="{{ reset }}" style="background:none;border:none;color:#6B7280;font-size:14px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;" style-hover="color:#1A1A1A;">Start a new request</button>
+      </div>
+    </section>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;companyName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;CenterPoint Energy&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Branding&quot;},&quot;requireOwnership&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;},&quot;previewStep&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1,&quot;min&quot;:1,&quot;max&quot;:5,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Preview (5 = success screen)&quot;}}">
+class Component extends DCLogic {
+  A = '#00A0DF';
+  STATES = ['AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'];
+  UTILITIES = ['CenterPoint Energy','Oncor','AEP Texas','Texas-New Mexico Power','Other'];
+  BILLS = ['Under $100','$100–150','$150–250','$250–350','$350+'];
+  ROOFS = ['0–10 yrs','10–20 yrs','20+ yrs','Not sure'];
+  state = { step: 1, submitted: false, copied: false, v: this.emptyV(), errors: {} };
+
+  emptyV() { return { name:'', email:'', phone:'', street:'', city:'', state:'TX', zip:'', homeowner:'', utility:'', bill:'', shade:'', roofAge:'', consent:false }; }
+  setV(name, value) { this.setState(s => ({ v: { ...s.v, [name]: value }, errors: { ...s.errors, [name]: undefined } })); }
+  onField = (e) => this.setV(e.target.name, e.target.value);
+  onPhone = (e) => this.setV('phone', this.fmtPhone(e.target.value));
+  onZip = (e) => this.setV('zip', e.target.value.replace(/\D/g, '').slice(0, 5));
+  pick = (e) => { const d = e.currentTarget.dataset; this.setV(d.field, d.value); };
+  toggleConsent = () => this.setState(s => ({ v: { ...s.v, consent: !s.v.consent }, errors: { ...s.errors, consent: undefined } }));
+  consentKey = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); this.toggleConsent(); } };
+
+  fmtPhone(raw) {
+    let d = raw.replace(/\D/g, '');
+    if (d.length > 10 && d[0] === '1') d = d.slice(1);
+    d = d.slice(0, 10);
+    if (d.length > 6) return '(' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6);
+    if (d.length > 3) return '(' + d.slice(0,3) + ') ' + d.slice(3);
+    if (d.length > 0) return '(' + d;
+    return '';
+  }
+  digits() { return (this.state.v.phone || '').replace(/\D/g, ''); }
+
+  validate(step) {
+    const v = this.state.v, e = {};
+    if (step === 1) {
+      if (!v.name.trim()) e.name = 'Please enter your full name.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = 'Enter a valid email address.';
+      if (this.digits().length !== 10) e.phone = 'Enter a valid 10-digit phone number.';
+    }
+    if (step === 2) {
+      if (!v.street.trim()) e.street = 'Street address is required.';
+      if (!v.city.trim()) e.city = 'City is required.';
+      if (!v.state) e.state = 'Select a state.';
+      if (!/^\d{5}$/.test(v.zip)) e.zip = 'Enter a 5-digit ZIP code.';
+      if (!v.homeowner) e.homeowner = 'Please select one.';
+      else if (v.homeowner === 'No' && (this.props.requireOwnership ?? false)) e.homeowner = 'Solar installation requires home ownership.';
+      if (!v.utility) e.utility = 'Select your utility provider.';
+    }
+    if (step === 3) {
+      if (!v.bill) e.bill = 'Select your average monthly bill.';
+      if (!v.shade) e.shade = 'Select your roof shade.';
+      if (!v.roofAge) e.roofAge = 'Select your roof age.';
+    }
+    if (step === 4) { if (!v.consent) e.consent = 'Please check the box to continue.'; }
+    return e;
+  }
+  scrollTop() { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {} }
+  go(n) { this.setState({ step: n, errors: {} }); this.scrollTop(); }
+  next = () => { const e = this.validate(this.state.step); if (Object.keys(e).length) { this.setState({ errors: e }); return; } this.go(this.state.step + 1); };
+  back = () => this.go(this.state.step - 1);
+  submit = () => { const e = this.validate(4); if (Object.keys(e).length) { this.setState({ errors: e }); return; } this.setState({ submitted: true, copied: false }); this.scrollTop(); };
+  reset = () => { this.setState({ step: 1, submitted: false, copied: false, v: this.emptyV(), errors: {} }); this.scrollTop(); };
+
+  summary() {
+    const v = this.state.v;
+    return 'New Solar Exclusive Lead:\nName: ' + v.name.trim() + '\nEmail: ' + v.email.trim() + '\nPhone: +1' + this.digits() + '\nAddress: ' + v.street.trim() + ', ' + v.city.trim() + ', ' + v.state + ' ' + v.zip + '\nUtility: ' + v.utility + '\nElectric Bill: ' + v.bill + '\nShade: ' + v.shade;
+  }
+  fallbackCopy(t) {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+  copy = () => {
+    const t = this.summary();
+    const done = () => { this.setState({ copied: true }); clearTimeout(this._ct); this._ct = setTimeout(() => this.setState({ copied: false }), 2200); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done).catch(() => { this.fallbackCopy(t); done(); });
+    } else { this.fallbackCopy(t); done(); }
+  };
+
+  applyPreview() {
+    const p = Math.max(1, Math.min(5, parseInt(this.props.previewStep ?? 1) || 1));
+    if (p === this._pv) return;
+    this._pv = p;
+    if (p >= 5) this.setState({ submitted: true }); else this.setState({ submitted: false, step: p, errors: {} });
+  }
+  componentDidMount() { this._pv = 1; if ((this.props.previewStep ?? 1) > 1) this.applyPreview(); }
+  componentDidUpdate() { this.applyPreview(); }
+
+  card(sel, minH, row) {
+    return {
+      display: 'flex', flexDirection: row ? 'row' : 'column', alignItems: 'center', justifyContent: 'center', gap: '7px',
+      minHeight: minH + 'px', padding: '12px 10px', width: '100%', boxSizing: 'border-box', borderRadius: '12px',
+      border: '1.5px solid ' + (sel ? this.A : '#E5E7EB'), background: sel ? '#EBF8FE' : '#fff',
+      color: sel ? '#00729E' : '#1A1A1A', fontFamily: 'inherit', fontSize: '15.5px', fontWeight: 600, lineHeight: 1.25,
+      textAlign: 'center', cursor: 'pointer', boxShadow: sel ? '0 4px 14px rgba(0,160,223,.25)' : 'none',
+      transition: 'border-color .15s, background .15s, box-shadow .15s, color .15s'
+    };
+  }
+
+  renderVals() {
+    const { step, submitted, v, errors, copied } = this.state;
+    const co = this.props.companyName ?? 'CenterPoint Energy';
+    const mk = (field, list, minH) => list.map(val => ({ value: val, style: this.card(v[field] === val, minH) }));
+    return {
+      companyName: co,
+      showWizard: !submitted, isSuccess: submitted,
+      isStep1: step === 1, isStep2: step === 2, isStep3: step === 3, isStep4: step === 4,
+      stepNum: step, stepName: ['Contact', 'Property', 'Qualification', 'Consent'][step - 1],
+      progressStyle: { height: '100%', width: (step * 25) + '%', background: this.A, borderRadius: '999px', transition: 'width .35s ease' },
+      v, errors,
+      onField: this.onField, onPhone: this.onPhone, onZip: this.onZip, pick: this.pick,
+      next: this.next, back: this.back, submit: this.submit, reset: this.reset, copy: this.copy,
+      toggleConsent: this.toggleConsent, consentKey: this.consentKey,
+      states: this.STATES, utilities: this.UTILITIES,
+      billOptions: mk('bill', this.BILLS, 58),
+      roofOptions: mk('roofAge', this.ROOFS, 52),
+      shadeStyle0: this.card(v.shade === 'No Shade', 92), shadeStyle1: this.card(v.shade === 'Partial Shade', 92), shadeStyle2: this.card(v.shade === 'Heavy Shade', 92),
+      hoYesStyle: this.card(v.homeowner === 'Yes', 52, true), hoNoStyle: this.card(v.homeowner === 'No', 52, true),
+      showOwnerNote: v.homeowner === 'No',
+      checkboxStyle: { width: '26px', height: '26px', flex: '0 0 26px', marginTop: '1px', borderRadius: '7px', border: '1.5px solid ' + (v.consent ? this.A : '#C9CED6'), background: v.consent ? this.A : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all .15s' },
+      consentAria: v.consent ? 'true' : 'false', vConsent: v.consent,
+      tcpaText: 'By checking this box, I expressly consent to receive marketing calls, text messages, and emails from ' + co + ' and its partners at the phone number and email I provided — including messages sent using an autodialer or prerecorded voice. I understand consent is not a condition of any purchase, and message & data rates may apply. Reply STOP to opt out at any time.',
+      firstName: (v.name.trim().split(/\s+/)[0]) || 'neighbor',
+      summary: submitted ? this.summary() : '',
+      copyLabel: copied ? 'Copied ✓' : 'Copy',
+      utilityLine: v.utility && v.utility !== 'Other' ? 'We review your roof, shade, and ' + v.utility + ' rates' : 'We review your roof, shade, and utility rates'
+    };
+  }
+}
+</script>
+</body>
+</html>
