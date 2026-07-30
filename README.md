@@ -71,6 +71,33 @@ To republish the Pages demo after a change:
 npm run deploy
 ```
 
+## SEO
+
+All metadata lives in [`index.html`](index.html): title, meta description,
+canonical, `robots`, Open Graph, Twitter `summary_large_image`, and a JSON-LD
+`@graph` (Organization, WebSite, WebPage, Service). There's also a `<noscript>`
+block so crawlers that don't execute JavaScript get real copy instead of an empty
+`<div id="root">`.
+
+The share card is `public/og-image.jpg` — 1200×630, the size Facebook, LinkedIn,
+and X want for large cards. The raw logo is 826×426, under that, so it's composed
+onto a white canvas. After replacing `public/logo.jpg`, regenerate with:
+
+```bash
+python3 scripts/make-og-image.py
+```
+
+Two constraints worth knowing:
+
+- **Social crawlers don't resolve relative URLs**, so every `og:`/`twitter:` URL
+  in `index.html` is absolute and hardcoded. Renaming the repo or moving to a
+  custom domain means updating those, `base` in `vite.config.ts`, and the `loc` in
+  `public/sitemap.xml`.
+- **`robots.txt` is only read from a domain root.** Served from a Pages subpath it
+  lands at `/solar-lead-form/robots.txt` and is ignored — indexing is controlled by
+  the `<meta name="robots">` tag instead. Submit `sitemap.xml` directly in Google
+  Search Console rather than relying on `robots.txt` discovery.
+
 ## Layout
 
 ```
