@@ -1,0 +1,10 @@
+# NOTE: crawlers only read robots.txt from a domain root (/robots.txt). Because
+# this site is served from a GitHub Pages subpath, this file lands at
+# /solar-lead-form/robots.txt and is ignored. It becomes effective if the site
+# moves to a custom domain root. Indexing is controlled meanwhile by the
+# <meta name="robots"> tag in index.html.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://sheedosa.github.io/solar-lead-form/sitemap.xml
