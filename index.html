@@ -4,29 +4,32 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- Absolute URLs below are required: social crawlers do not resolve relative
+    <!-- No third-party utility mark, name, or brand may appear in this file — see
+         COMPLIANCE.md. Utilities may only be named in plain text inside the form's
+         dropdown, alongside the affiliation disclaimer.
+
+         Absolute URLs below are required: social crawlers do not resolve relative
          paths. If the repo is renamed or moved to a custom domain, update every
          https://sheedosa.github.io/solar-lead-form/ occurrence in this file, plus
          `base` in vite.config.ts and the loc in public/sitemap.xml. -->
 
-    <title>Get a Free Solar Quote | CenterPoint Energy</title>
+    <title>Free Solar Quote for Texas Homeowners</title>
     <meta
       name="description"
-      content="Get a free, no-obligation solar savings estimate in about two minutes. Tell us about your roof and electric bill — a local solar advisor follows up within one business day."
+      content="See what solar costs on your roof. A few questions about your home, roof, and electric bill gets you a free, no-obligation savings estimate."
     />
     <link rel="canonical" href="https://sheedosa.github.io/solar-lead-form/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="author" content="CenterPoint Energy" />
     <meta name="theme-color" content="#00A0DF" />
     <meta name="format-detection" content="telephone=no" />
 
     <!-- Open Graph — Facebook, LinkedIn, WhatsApp, Slack, iMessage -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="CenterPoint Energy" />
-    <meta property="og:title" content="Get a Free Solar Quote | CenterPoint Energy" />
+    <meta property="og:site_name" content="Free Solar Quote" />
+    <meta property="og:title" content="Free Solar Quote for Texas Homeowners" />
     <meta
       property="og:description"
-      content="Get a free, no-obligation solar savings estimate in about two minutes. Tell us about your roof and electric bill — a local solar advisor follows up within one business day."
+      content="See what solar costs on your roof. A few questions about your home, roof, and electric bill gets you a free, no-obligation savings estimate."
     />
     <meta property="og:url" content="https://sheedosa.github.io/solar-lead-form/" />
     <meta property="og:image" content="https://sheedosa.github.io/solar-lead-form/og-image.jpg" />
@@ -37,21 +40,21 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="CenterPoint Energy" />
+    <meta property="og:image:alt" content="Free solar quote for Texas homeowners" />
     <meta property="og:locale" content="en_US" />
 
     <!-- X / Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Get a Free Solar Quote | CenterPoint Energy" />
+    <meta name="twitter:title" content="Free Solar Quote for Texas Homeowners" />
     <meta
       name="twitter:description"
-      content="Get a free, no-obligation solar savings estimate in about two minutes. A local solar advisor follows up within one business day."
+      content="See what solar costs on your roof. Get a free, no-obligation savings estimate in about two minutes."
     />
     <meta name="twitter:image" content="https://sheedosa.github.io/solar-lead-form/og-image.jpg" />
-    <meta name="twitter:image:alt" content="CenterPoint Energy" />
+    <meta name="twitter:image:alt" content="Free solar quote for Texas homeowners" />
 
     <!-- Icons -->
-    <link rel="icon" href="/logo.jpg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/og-image.jpg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,35 +64,25 @@
       rel="stylesheet"
     />
 
+    <!-- No Organization node: there is no legal entity configured yet, and asserting
+         an identity we do not have is worse than omitting it. Add Organization back
+         (and re-add publisher / provider references) once a real entity is supplied. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Organization",
-            "@id": "https://sheedosa.github.io/solar-lead-form/#organization",
-            "name": "CenterPoint Energy",
-            "url": "https://sheedosa.github.io/solar-lead-form/",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://sheedosa.github.io/solar-lead-form/og-image.jpg",
-              "width": 1200,
-              "height": 630
-            }
-          },
-          {
             "@type": "WebSite",
             "@id": "https://sheedosa.github.io/solar-lead-form/#website",
             "url": "https://sheedosa.github.io/solar-lead-form/",
             "name": "Free Solar Quote",
-            "inLanguage": "en-US",
-            "publisher": { "@id": "https://sheedosa.github.io/solar-lead-form/#organization" }
+            "inLanguage": "en-US"
           },
           {
             "@type": "WebPage",
             "@id": "https://sheedosa.github.io/solar-lead-form/#webpage",
             "url": "https://sheedosa.github.io/solar-lead-form/",
-            "name": "Get a Free Solar Quote",
+            "name": "Free Solar Quote for Texas Homeowners",
             "description": "Request a free, no-obligation solar savings estimate. Four short steps covering your contact details, property, and roof.",
             "isPartOf": { "@id": "https://sheedosa.github.io/solar-lead-form/#website" },
             "primaryImageOfPage": {
@@ -102,7 +95,6 @@
             "name": "Residential solar consultation",
             "serviceType": "Solar panel installation consultation",
             "description": "A free savings estimate for home solar, based on your address, utility provider, average electric bill, roof shade, and roof age.",
-            "provider": { "@id": "https://sheedosa.github.io/solar-lead-form/#organization" },
             "areaServed": {
               "@type": "State",
               "name": "Texas"
@@ -122,14 +114,15 @@
     <div id="root"></div>
     <noscript>
       <!-- Crawlers that do not execute JavaScript see this instead of the wizard. -->
-      <h1>Get a free solar quote</h1>
+      <h1>Free solar quote for Texas homeowners</h1>
       <p>
-        Request a free, no-obligation solar savings estimate. The form takes about two minutes and
-        asks for your contact details, your address and utility provider, your average monthly
-        electric bill, and how shaded and how old your roof is. A local solar advisor follows up
-        within one business day.
+        See what solar costs on your roof. The form takes about two minutes and asks for your
+        contact details, your address and utility provider, your average monthly electric bill,
+        and how shaded and how old your roof is. A local solar advisor follows up within one
+        business day with a free, no-obligation savings estimate.
       </p>
       <p><strong>This form requires JavaScript. Please enable it to continue.</strong></p>
+      <p>Not affiliated with or endorsed by any utility company.</p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

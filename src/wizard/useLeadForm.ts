@@ -23,10 +23,18 @@ export function fmtPhone(raw: string): string {
 }
 
 export interface UseLeadFormOptions {
-  companyName: string;
+  /** Null until a legal entity is supplied — see COMPLIANCE.md. */
+  companyName: string | null;
   /** When true, answering "No" to home ownership hard-blocks step 2. */
   requireOwnership: boolean;
 }
+
+/**
+ * Rendered in place of the calling party when no company name is configured.
+ * Deliberately conspicuous: consent naming nobody is not consent, so this must
+ * never read as finished copy.
+ */
+export const COMPANY_NAME_PLACEHOLDER = '[COMPANY NAME — REQUIRED]';
 
 function scrollTop() {
   try {
@@ -123,7 +131,7 @@ export function useLeadForm({ companyName, requireOwnership }: UseLeadFormOption
       return;
     }
     setSubmitState('submitting');
-    const ok = await submitLead(values);
+    const ok = await submitLead(values, companyName);
     if (!ok) {
       setSubmitState('error');
       return;
@@ -131,7 +139,7 @@ export function useLeadForm({ companyName, requireOwnership }: UseLeadFormOption
     setSubmitState('idle');
     setSubmitted(true);
     scrollTop();
-  }, [validate, values]);
+  }, [validate, values, companyName]);
 
   const reset = useCallback(() => {
     setStep(1);
@@ -145,7 +153,7 @@ export function useLeadForm({ companyName, requireOwnership }: UseLeadFormOption
   const tcpaText = useMemo(
     () =>
       'By checking this box, I expressly consent to receive marketing calls, text messages, and emails from ' +
-      companyName +
+      (companyName ?? COMPANY_NAME_PLACEHOLDER) +
       ' and its partners at the phone number and email I provided — including messages sent using an autodialer or prerecorded voice. I understand consent is not a condition of any purchase, and message & data rates may apply. Reply STOP to opt out at any time.',
     [companyName],
   );

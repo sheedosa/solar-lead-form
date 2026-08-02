@@ -103,9 +103,13 @@ select:focus {
   box-sizing: border-box;
 }
 
-.header__logo {
+/* Brand slot. Sized to the 48px the design's logo occupied so the header keeps
+   its original height. */
+.brand {
   height: 48px;
-  display: block;
+  display: flex;
+  align-items: center;
+  color: var(--accent);
 }
 
 .badge {
@@ -461,6 +465,23 @@ select:focus {
   margin-top: 14px;
   color: var(--faint);
   font-size: 12.5px;
+}
+
+/* ---------- disclaimer ---------- */
+
+/* Required wherever a utility is named — see COMPLIANCE.md. Persistent rather
+   than per-step, since utilities appear both in the step-2 dropdown and again on
+   the success screen. Matches the .secure line's treatment. */
+.disclaimer {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px 28px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--faint);
 }
 
 /* ---------- success ---------- */

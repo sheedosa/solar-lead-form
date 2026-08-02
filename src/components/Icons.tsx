@@ -18,6 +18,29 @@ export function SunBadgeIcon() {
   );
 }
 
+/**
+ * Placeholder logomark for the header's brand slot. Deliberately generic: no
+ * third-party utility mark may appear here (see COMPLIANCE.md). Replace this
+ * element with an approved logo when one is supplied.
+ */
+export function BrandMarkIcon() {
+  return (
+    <svg
+      width="34"
+      height="34"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4.6" fill="currentColor" stroke="none" />
+      <path d="M12 2.4v2.6M12 19v2.6M2.4 12H5M19 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2L16.9 7.1M7.1 16.9l-1.9 1.9" />
+    </svg>
+  );
+}
+
 export function ChevronIcon() {
   return (
     <svg width="13" height="8" viewBox="0 0 14 9" className="select-wrap__chevron" aria-hidden="true">

@@ -8,9 +8,9 @@ Steps: **Contact → Property → Qualification → Consent → success screen.*
 
 **Live demo:** https://sheedosa.github.io/solar-lead-form/
 
-The demo runs in **demo mode** — `VITE_LEAD_ENDPOINT` is unset there, so submitting
-goes straight to the success screen without sending anything anywhere. Nothing
-visitors type is transmitted or stored.
+The demo runs in **demo mode** — submitting goes straight to the success screen
+without sending anything anywhere. Nothing visitors type is transmitted or stored.
+See [COMPLIANCE.md](COMPLIANCE.md) for the constraints this page operates under.
 
 ## Run it
 
@@ -120,21 +120,28 @@ material — nothing in `src/` depends on it.
 
 ## Configuration
 
-`App` takes two props, both with the prototype's defaults:
+`App` takes two props:
 
-| Prop               | Default              | Effect                                                     |
-| ------------------ | -------------------- | ---------------------------------------------------------- |
-| `companyName`      | `CenterPoint Energy` | Logo alt text and the company named in the TCPA consent copy |
-| `requireOwnership` | `false`              | When `true`, answering "No" to home ownership blocks step 2  |
+| Prop               | Default | Effect                                                                          |
+| ------------------ | ------- | ------------------------------------------------------------------------------- |
+| `companyName`      | `null`  | Legal entity named as the calling party in the TCPA consent. **Required before the form will transmit anything** |
+| `requireOwnership` | `false` | When `true`, answering "No" to home ownership blocks step 2                      |
 
-The header logo is `public/logo.jpg`.
+The header brand slot is a placeholder logomark (`BrandMarkIcon` in
+`src/components/Icons.tsx`) — replace that one element with an approved logo asset.
 
 ## Before going live
 
-The logo, the default `companyName`, and the TCPA consent text all name
-**CenterPoint Energy** — a real utility and trademark holder. The consent copy has
-the visitor agreeing to autodialed marketing calls *from CenterPoint Energy and its
-partners*. If this form is not operated by or on behalf of CenterPoint, replace
-`public/logo.jpg` and pass a different `companyName`, and have counsel review the
-consent language. TCPA consent wording carries real liability — it is worth a
-lawyer's eyes regardless of whose name is on it.
+Read **[COMPLIANCE.md](COMPLIANCE.md)** first. Short version:
+
+- No third-party utility logo, name, or brand colour may appear in the page or the
+  share card. Utilities may only be named in plain text, and only alongside the
+  affiliation disclaimer that the footer renders.
+- The form **refuses to transmit** while `companyName` is unset, whatever
+  `VITE_LEAD_ENDPOINT` says — consent that names no calling party authorizes nobody
+  to contact the lead. Supply a real legal entity to enable submission.
+- One checklist item is still open (the accent colour), and Sunrun compliance
+  sign-off has not been obtained. Both are tracked in `COMPLIANCE.md`.
+
+TCPA consent wording carries real liability. Have counsel review it regardless of
+whose name is on it.

@@ -45,12 +45,27 @@ export function buildPayload(v: LeadValues): LeadPayload {
  * request", so the browser skips the preflight OPTIONS that Apps Script web
  * apps cannot answer. `Code.gs` parses `e.postData.contents` as JSON.
  */
-export async function submitLead(values: LeadValues): Promise<boolean> {
+export async function submitLead(
+  values: LeadValues,
+  companyName: string | null,
+): Promise<boolean> {
   const endpoint = import.meta.env.VITE_LEAD_ENDPOINT;
 
-  // Demo mode: with no endpoint configured there is nowhere to send the lead, so
-  // report success and let the success screen render. Nothing is transmitted or
-  // stored. This is what the public GitHub Pages build runs on.
+  // Hard guard, independent of endpoint configuration. Without a company name the
+  // consent the visitor just agreed to names no calling party, so it authorizes
+  // nobody to contact them. Storing a lead against that is worse than storing
+  // nothing — see COMPLIANCE.md.
+  if (!companyName) {
+    console.info(
+      '[demo mode] No companyName configured, so the TCPA consent names no calling ' +
+        'party. Refusing to transmit the lead. Pass companyName to App to enable ' +
+        'submission.',
+    );
+    return true;
+  }
+
+  // No endpoint configured: nowhere to send it. Report success so the success
+  // screen renders; nothing is transmitted or stored.
   if (!endpoint) {
     console.info('[demo mode] VITE_LEAD_ENDPOINT is not set — lead was not sent anywhere.');
     return true;
