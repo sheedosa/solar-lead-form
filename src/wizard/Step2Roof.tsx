@@ -1,7 +1,7 @@
 import { ChoiceCard } from '../components/ChoiceCard';
 import { FieldError } from '../components/Field';
 import { HeavyShadeIcon, NoShadeIcon, PartialShadeIcon } from '../components/Icons';
-import { BILLS, ROOFS } from './types';
+import { ROOFS, TIMELINES } from './types';
 import type { useLeadForm } from './useLeadForm';
 
 const SHADE_OPTIONS = [
@@ -10,34 +10,18 @@ const SHADE_OPTIONS = [
   { value: 'Heavy Shade', Icon: HeavyShadeIcon },
 ] as const;
 
-export function Step3Qualification({ form }: { form: ReturnType<typeof useLeadForm> }) {
-  const { values, errors, setValue, next, back } = form;
+/** All taps — momentum between the qualification gate and the contact ask. */
+export function Step2Roof({ form }: { form: ReturnType<typeof useLeadForm> }) {
+  const { values, errors, setValue, next, back, headingRef } = form;
 
   return (
-    <section className="screen" aria-label="Step 3 — Qualification">
-      <h1 className="screen__title">Quick qualification</h1>
-      <p className="screen__sub">Three taps — no bills or documents needed.</p>
+    <section className="screen" aria-label="Step 2 — Your roof">
+      <h1 className="screen__title" tabIndex={-1} ref={headingRef}>
+        Your roof
+      </h1>
+      <p className="screen__sub">Three taps and we can size your system.</p>
 
-      <div style={{ marginBottom: '24px' }}>
-        <div className="group-label" id="bill-label">
-          Average monthly electric bill
-        </div>
-        <div className="choice-grid choice-grid--bill" role="radiogroup" aria-labelledby="bill-label">
-          {BILLS.map((opt) => (
-            <ChoiceCard
-              key={opt}
-              minHeight={58}
-              selected={values.bill === opt}
-              onClick={() => setValue('bill', opt)}
-            >
-              {opt}
-            </ChoiceCard>
-          ))}
-        </div>
-        <FieldError message={errors.bill} />
-      </div>
-
-      <div style={{ marginBottom: '24px' }}>
+      <div className="group" data-field="shade">
         <div className="group-label" id="shade-label">
           How shaded is your roof?
         </div>
@@ -57,7 +41,7 @@ export function Step3Qualification({ form }: { form: ReturnType<typeof useLeadFo
         <FieldError message={errors.shade} />
       </div>
 
-      <div style={{ marginBottom: '24px' }}>
+      <div className="group" data-field="roofAge">
         <div className="group-label" id="roof-label">
           Roof age
         </div>
@@ -74,6 +58,25 @@ export function Step3Qualification({ form }: { form: ReturnType<typeof useLeadFo
           ))}
         </div>
         <FieldError message={errors.roofAge} />
+      </div>
+
+      <div className="group" data-field="timeline">
+        <div className="group-label" id="timeline-label">
+          When are you looking to move forward?
+        </div>
+        <div className="choice-grid choice-grid--roof" role="radiogroup" aria-labelledby="timeline-label">
+          {TIMELINES.map((opt) => (
+            <ChoiceCard
+              key={opt}
+              minHeight={52}
+              selected={values.timeline === opt}
+              onClick={() => setValue('timeline', opt)}
+            >
+              {opt}
+            </ChoiceCard>
+          ))}
+        </div>
+        <FieldError message={errors.timeline} />
       </div>
 
       <div className="actions">

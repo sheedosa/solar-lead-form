@@ -1,14 +1,17 @@
 import { CheckIcon } from '../components/Icons';
 
-interface SuccessScreenProps {
-  firstName: string;
-  utilityLine: string;
-  onReset: () => void;
-}
+const BOOKING_URL = import.meta.env.VITE_BOOKING_URL as string | undefined;
+const PHONE_NUMBER = import.meta.env.VITE_PHONE_NUMBER as string | undefined;
 
-export function SuccessScreen({ firstName, utilityLine, onReset }: SuccessScreenProps) {
+/**
+ * Intent peaks here. The old version ended on a "start a new request" link, which
+ * is a dead end — the CTA below converts that moment into a booked appointment or
+ * a live call. Both are hidden when their env var is unset, so nothing renders
+ * pointing at a URL or number that does not exist.
+ */
+export function SuccessScreen({ firstName, onReset }: { firstName: string; onReset: () => void }) {
   const steps = [
-    utilityLine,
+    'We review your roof, shade, and local rates',
     'A local solar advisor calls or texts within 1 business day',
     'You get a custom savings estimate — free, no obligation',
   ];
@@ -22,6 +25,22 @@ export function SuccessScreen({ firstName, utilityLine, onReset }: SuccessScreen
         <h1 className="success__title">Request received</h1>
         <p className="success__sub">Thanks {firstName} — your solar quote request is in.</p>
       </div>
+
+      {(BOOKING_URL || PHONE_NUMBER) && (
+        <div className="success__cta">
+          <p className="success__cta-label">Want to skip the wait?</p>
+          {BOOKING_URL && (
+            <a className="btn-primary btn-primary--link" href={BOOKING_URL}>
+              Book your consult now
+            </a>
+          )}
+          {!BOOKING_URL && PHONE_NUMBER && (
+            <a className="btn-primary btn-primary--link" href={`tel:${PHONE_NUMBER}`}>
+              Call us now
+            </a>
+          )}
+        </div>
+      )}
 
       <div className="steps">
         {steps.map((text, i) => (

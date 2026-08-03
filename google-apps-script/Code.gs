@@ -12,19 +12,28 @@ var SHEET_NAME = 'Leads';
 
 var COLUMNS = [
   'submittedAt',
+  'needsReview',
   'name',
   'email',
   'phone',
-  'street',
-  'city',
-  'state',
   'zip',
   'homeowner',
-  'utility',
   'bill',
   'shade',
   'roofAge',
+  'timeline',
   'consent',
+  // Ad attribution — without these you cannot tell which creative produced a lead.
+  'fbclid',
+  'utmSource',
+  'utmMedium',
+  'utmCampaign',
+  'utmContent',
+  'utmTerm',
+  'referrer',
+  'landingPage',
+  // Shared with the Meta Pixel Lead event so the Conversions API can dedupe.
+  'eventId',
 ];
 
 function getSheet_() {

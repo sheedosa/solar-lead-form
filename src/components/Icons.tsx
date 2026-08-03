@@ -41,14 +41,6 @@ export function BrandMarkIcon() {
   );
 }
 
-export function ChevronIcon() {
-  return (
-    <svg width="13" height="8" viewBox="0 0 14 9" className="select-wrap__chevron" aria-hidden="true">
-      <path d="M1 1l6 6 6-6" fill="none" stroke="#6B7280" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function InfoIcon() {
   return (
     <svg

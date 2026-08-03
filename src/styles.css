@@ -78,7 +78,11 @@ select:focus {
 /* ---------- shell ---------- */
 
 .page {
+  /* dvh, not vh: in the Instagram and Facebook in-app browsers the collapsing URL
+     bar makes 100vh taller than the visible viewport, which shifts the layout
+     mid-scroll. dvh tracks the real height. vh first as the fallback. */
   min-height: 100vh;
+  min-height: 100dvh;
   background: #fff;
   display: flex;
   flex-direction: column;
@@ -176,6 +180,30 @@ select:focus {
   background: var(--accent);
   border-radius: 999px;
   transition: width 0.35s ease;
+}
+
+/* ---------- hero ---------- */
+
+/* Above the form on step 1 only: states the offer before asking for anything.
+   The headline is overridable per ad set via ?h= for message match. */
+.hero {
+  margin: 4px 0 22px;
+}
+
+.hero__title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.06;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+.hero__sub {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--body);
 }
 
 /* ---------- typography ---------- */
@@ -318,10 +346,21 @@ select:focus {
   grid-template-columns: 1fr 1fr;
 }
 
+.group {
+  margin-bottom: 24px;
+}
+
 .group-label {
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 8px;
+}
+
+/* Step headings take focus on advance (see useLeadForm.go) — no focus ring, the
+   new screen is obvious visually and the ring reads as an error to sighted users. */
+.screen__title:focus,
+.screen__title:focus-visible {
+  outline: none;
 }
 
 .grid-2 {
@@ -465,6 +504,59 @@ select:focus {
   margin-top: 14px;
   color: var(--faint);
   font-size: 12.5px;
+}
+
+/* Anchor variant so a link can carry the primary button's look. */
+.btn-primary--link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+/* ---------- disqualified ---------- */
+
+.dq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.dq__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--tint-bg);
+  color: var(--accent-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.dq .screen__title {
+  margin-top: 0;
+}
+
+.dq .screen__sub {
+  max-width: 42ch;
+}
+
+/* ---------- success CTA ---------- */
+
+.success__cta {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.success__cta-label {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 /* ---------- disclaimer ---------- */

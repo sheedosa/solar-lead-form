@@ -1,12 +1,15 @@
+import { useEffect } from 'react';
 import { BrandMarkIcon, SunBadgeIcon } from './components/Icons';
-import { UTILITIES } from './wizard/types';
+import { DISCLAIMED_UTILITIES, STEP_NAMES } from './wizard/types';
 import { ProgressHeader } from './wizard/ProgressHeader';
-import { Step1Contact } from './wizard/Step1Contact';
-import { Step2Property } from './wizard/Step2Property';
-import { Step3Qualification } from './wizard/Step3Qualification';
-import { Step4Consent } from './wizard/Step4Consent';
+import { Step1Qualify } from './wizard/Step1Qualify';
+import { Step2Roof } from './wizard/Step2Roof';
+import { Step3Contact } from './wizard/Step3Contact';
 import { SuccessScreen } from './wizard/SuccessScreen';
+import { DisqualifiedScreen } from './wizard/DisqualifiedScreen';
 import { useLeadForm } from './wizard/useLeadForm';
+import { captureAttribution } from './analytics/attribution';
+import { initPixel, trackStep } from './analytics/pixel';
 
 export interface AppProps {
   /**
@@ -15,20 +18,37 @@ export interface AppProps {
    * the consent text renders a visible placeholder and submitLead refuses to POST.
    */
   companyName?: string | null;
-  /** When true, answering "No" to home ownership hard-blocks step 2. */
-  requireOwnership?: boolean;
 }
 
-/**
- * Utilities named anywhere in the form require an affiliation disclaimer. Built
- * from the same list the step-2 dropdown uses so the two cannot drift apart.
- */
-const DISCLAIMER = `Not affiliated with or endorsed by ${UTILITIES.filter(
-  (u) => u !== 'Other',
-).join(', ')}.`;
+const DISCLAIMER = `Not affiliated with or endorsed by ${DISCLAIMED_UTILITIES.join(', ')}.`;
 
-export default function App({ companyName = null, requireOwnership = false }: AppProps) {
-  const form = useLeadForm({ companyName, requireOwnership });
+const DEFAULT_HEADLINE = 'Texas homeowners are seeing bills climb';
+const DEFAULT_SUBHEAD = 'See what solar costs on your roof — free, and no obligation.';
+
+/**
+ * Message match: an ad set can pass its own hook via `?h=`, so the first line the
+ * visitor reads echoes the creative they just tapped instead of generic copy.
+ * Length-capped because this is attacker-controllable text rendered on the page —
+ * React escapes it, but an unbounded string would still wreck the layout.
+ */
+function headlineFromUrl(): string {
+  if (typeof window === 'undefined') return DEFAULT_HEADLINE;
+  const h = new URLSearchParams(window.location.search).get('h');
+  return h && h.trim() ? h.trim().slice(0, 90) : DEFAULT_HEADLINE;
+}
+
+export default function App({ companyName = null }: AppProps) {
+  const form = useLeadForm({ companyName });
+
+  useEffect(() => {
+    captureAttribution();
+    initPixel();
+    // Step 1 is the initial state, so it never passes through `go()`. Fired here,
+    // after initPixel, so the funnel has a step-1 denominator to measure against.
+    trackStep(1, STEP_NAMES[0]);
+  }, []);
+
+  const showWizard = !form.submitted && !form.disqualified;
 
   return (
     <div className="page">
@@ -46,19 +66,24 @@ export default function App({ companyName = null, requireOwnership = false }: Ap
       </header>
 
       <main className="main">
-        {form.submitted ? (
-          <SuccessScreen
-            firstName={form.firstName}
-            utilityLine={form.utilityLine}
-            onReset={form.reset}
-          />
-        ) : (
+        {form.disqualified && (
+          <DisqualifiedScreen reason={form.disqualified} onReset={form.reset} />
+        )}
+
+        {form.submitted && <SuccessScreen firstName={form.firstName} onReset={form.reset} />}
+
+        {showWizard && (
           <>
+            {form.step === 1 && (
+              <div className="hero">
+                <h2 className="hero__title">{headlineFromUrl()}</h2>
+                <p className="hero__sub">{DEFAULT_SUBHEAD}</p>
+              </div>
+            )}
             <ProgressHeader step={form.step} stepName={form.stepName} />
-            {form.step === 1 && <Step1Contact form={form} />}
-            {form.step === 2 && <Step2Property form={form} />}
-            {form.step === 3 && <Step3Qualification form={form} />}
-            {form.step === 4 && <Step4Consent form={form} />}
+            {form.step === 1 && <Step1Qualify form={form} />}
+            {form.step === 2 && <Step2Roof form={form} />}
+            {form.step === 3 && <Step3Contact form={form} />}
           </>
         )}
       </main>
